@@ -1,0 +1,13 @@
+id,name,grape,region,style,body,acidity,tannin,sweetness,price_range,notes,pairings
+1,Sancerre Blanc,Sauvignon Blanc,Loire Valley,white,light,high,none,dry,$$,citrus green apple mineral,seafood goat cheese salad
+2,Napa Cabernet Sauvignon,Cabernet Sauvignon,Napa Valley,red,full,medium,high,dry,$$$,blackberry cassis oak vanilla,steak ribeye burger lamb
+3,Barolo,Nebbiolo,Piedmont,red,full,high,high,dry,$$$$,tar rose leather cherry,truffle beef short ribs
+4,Mosel Riesling,Riesling,Mosel,white,light,high,none,off-dry,$$,lime peach slate floral,spicy thai curry pork
+5,Provence Rosé,Grenache,Provence,rose,light,high,low,dry,$$,strawberry citrus herbs,grilled fish salad mediterranean
+6,Marlborough Sauvignon Blanc,Sauvignon Blanc,Marlborough,white,light,high,none,dry,$,grapefruit passionfruit grass,sushi salad goat cheese
+7,Rioja Reserva,Tempranillo,Rioja,red,medium,medium,medium,dry,$$,red cherry dill vanilla leather,tapas pork chicken
+8,Chianti Classico,Sangiovese,Tuscany,red,medium,high,medium,dry,$$,sour cherry tomato herbs,italian pasta pizza
+9,Willamette Pinot Noir,Pinot Noir,Oregon,red,light,high,low,dry,$$,cranberry mushroom earth,duck salmon roast chicken
+10,Cava Brut,Macabeo,Penedes,sparkling,light,high,none,dry,$,green apple toast citrus,appetizers fried foods
+11,Malbec Reserve,Malbec,Mendoza,red,full,medium,medium,dry,$$,plum cocoa spice,bbq steak burgers
+12,Tokaji Aszú,Furmint,Tokaj,dessert,medium,high,low,sweet,$$$,apricot honey marmalade,blue cheese dessert

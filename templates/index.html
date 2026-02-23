@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Wine Recommendation Chatbot</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Wine Recommendation Chatbot</h1>
+      <p class="sub">Describe what you like (flavors, grapes, style) and optionally what you’re eating.</p>
+    </header>
+
+    <section class="card">
+      <form method="post" action="/recommend">
+        <label>Your preferences / vibe</label>
+        <textarea name="user_text" placeholder="Example: I like dry, crisp whites with citrus and mineral notes. Not too sweet.">[[USER_TEXT]]</textarea>
+
+        <label>What are you eating? (optional)</label>
+        <input name="meal" value="[[MEAL]]" placeholder="Example: salmon, steak, spicy curry, pizza" />
+
+        <button type="submit">Recommend wines</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Chat</h2>
+
+      <div class="chat">
+        <div class="msg user">
+          <div class="bubble">
+            <strong>You:</strong>
+            <span id="userEcho"></span>
+          </div>
+        </div>
+
+        <div class="msg bot">
+          <div class="bubble">
+            <strong>Bot:</strong>
+            <span>
+              I’ll recommend wines based on your notes + meal pairing, using NLP similarity.
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% if results is not none %}
+    <section class="card">
+      <h2>Top picks</h2>
+
+      {% if results|length == 0 %}
+        <p>No input yet — try adding a few flavor words (e.g., “citrus”, “oak”, “earthy”) or a meal.</p>
+      {% else %}
+        <div class="results">
+          {% for r in results %}
+          <div class="result">
+            <div class="topline">
+              <div>
+                <h3>{{ r.name }}</h3>
+                <p class="meta">{{ r.grape }} • {{ r.region }} • {{ r.style }} • {{ r.price_range }}</p>
+              </div>
+              <div class="score">Score {{ "%.2f"|format(r.score) }}</div>
+            </div>
+            <p><strong>Tasting notes:</strong> {{ r.notes }}</p>
+            <p><strong>Pairings:</strong> {{ r.pairings }}</p>
+            <p class="why"><strong>Why:</strong> {{ r.why }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <footer>
+      <p>Local demo • Flask + TF-IDF + cosine similarity</p>
+    </footer>
+  </div>
+
+  <script>
+    // simple echo (avoid server-side escaping complexity)
+    const userText = {{ user_text|tojson }};
+    const mealText = {{ (meal or "")|tojson }};
+    const echo = userText ? userText : "(no preferences entered yet)";
+    const meal = mealText ? ` (meal: ${mealText})` : "";
+    document.getElementById("userEcho").textContent = echo + meal;
+
+    // Replace placeholders in textarea for initial render
+    const ta = document.querySelector("textarea[name='user_text']");
+    if (ta && ta.value.includes("[[USER_TEXT]]")) ta.value = userText || "";
+    const mealInput = document.querySelector("input[name='meal']");
+    if (mealInput && mealInput.value.includes("[[MEAL]]")) mealInput.value = mealText || "";
+  </script>
+</body>
+</html>
